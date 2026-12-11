@@ -1,0 +1,8 @@
+# AI usage log
+
+The rules for the build phase allow AI help as long as every use is recorded here and the author can explain the result.
+One row per use: date, task, tool, what it was used for, and how the result was checked.
+
+| Date | Task | Who | Tool | Used for | How it was checked |
+|---|---|---|---|---|---|
+| 2026-12-11 | DEMO-38 (FE-10) | Akbope | Claude (Claude Code) | Help setting up the frontend: Vite/React/TS config, i18n setup, API client with token refresh, Dockerfile and nginx config; planning the commits | Read every file; `npm run build`, `npm run lint` and `npm run format:check` pass; checked that kk/ru/en have the same keys; ran the app and switched languages |
