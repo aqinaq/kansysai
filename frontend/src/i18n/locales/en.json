@@ -1,5 +1,8 @@
 {
-  "app": { "name": "KanSysAI", "tagline": "Kanban board with a voice assistant" },
+  "app": {
+    "name": "KanSysAI",
+    "tagline": "Kanban board with a voice assistant"
+  },
   "nav": {
     "menu": "Menu",
     "projects": "Projects",
@@ -7,7 +10,12 @@
     "assistant": "Assistant",
     "logout": "Log out"
   },
-  "language": { "label": "Language", "kk": "Қазақша", "ru": "Русский", "en": "English" },
+  "language": {
+    "label": "Language",
+    "kk": "Қазақша",
+    "ru": "Русский",
+    "en": "English"
+  },
   "state": {
     "loading": "Loading…",
     "error": "Something went wrong.",
@@ -19,17 +27,65 @@
     "registerTitle": "Create an account",
     "email": "Email",
     "password": "Password",
-    "displayName": "Display name",
     "login": "Log in",
     "register": "Register",
     "noAccount": "No account yet?",
-    "haveAccount": "Already have an account?"
+    "haveAccount": "Already have an account?",
+    "fullName": "Full name"
   },
   "projects": {
     "title": "Projects",
     "empty": "No projects yet. Create the first one to get a board.",
-    "create": "New project"
+    "create": "New project",
+    "emptyMember": "You are not in any project of this workspace yet. Ask an owner to add you.",
+    "name": "Project name",
+    "description": "Description (optional)",
+    "createButton": "Create project"
   },
-  "board": { "title": "Board", "notReady": "The board comes in FE-12." },
-  "notFound": { "title": "Page not found", "back": "Back to projects" }
+  "board": {
+    "title": "Board",
+    "notReady": "The board comes in FE-12."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to projects"
+  },
+  "workspace": {
+    "label": "Workspace",
+    "welcome": "Welcome to KanSysAI",
+    "intro": "Start with a workspace for your team. Projects and boards live inside it.",
+    "name": "Workspace name",
+    "create": "Create workspace"
+  },
+  "members": {
+    "title": "Members",
+    "hint": "Tasks can be assigned only to project members, by hand or by voice.",
+    "name": "Name",
+    "role": "Role",
+    "remove": "Remove",
+    "removeConfirm": "Remove {{name}} from the project?",
+    "noneToAdd": "Everyone in the workspace is already in this project.",
+    "person": "Person",
+    "choose": "Choose a workspace member",
+    "add": "Add to project"
+  },
+  "roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "manager": "Manager",
+    "member": "Member",
+    "viewer": "Viewer"
+  },
+  "errors": {
+    "required": "Fill in this field.",
+    "invalidEmail": "Enter a valid email address.",
+    "passwordTooShort": "The password must have at least {{count}} characters.",
+    "invalid_credentials": "Wrong email or password.",
+    "email_taken": "This email is already registered.",
+    "validation_error": "Check the highlighted fields.",
+    "unauthorized": "Your session has ended. Log in again.",
+    "forbidden": "You do not have permission to do this.",
+    "not_found": "Not found, or you have no access.",
+    "conflict": "This was already done."
+  }
 }
