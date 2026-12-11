@@ -1,0 +1,35 @@
+{
+  "app": { "name": "KanSysAI", "tagline": "Kanban board with a voice assistant" },
+  "nav": {
+    "menu": "Menu",
+    "projects": "Projects",
+    "board": "Board",
+    "assistant": "Assistant",
+    "logout": "Log out"
+  },
+  "language": { "label": "Language", "kk": "Қазақша", "ru": "Русский", "en": "English" },
+  "state": {
+    "loading": "Loading…",
+    "error": "Something went wrong.",
+    "retry": "Try again",
+    "offline": "The server is not reachable. Check that the backend is running."
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "registerTitle": "Create an account",
+    "email": "Email",
+    "password": "Password",
+    "displayName": "Display name",
+    "login": "Log in",
+    "register": "Register",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?"
+  },
+  "projects": {
+    "title": "Projects",
+    "empty": "No projects yet. Create the first one to get a board.",
+    "create": "New project"
+  },
+  "board": { "title": "Board", "notReady": "The board comes in FE-12." },
+  "notFound": { "title": "Page not found", "back": "Back to projects" }
+}
