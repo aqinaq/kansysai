@@ -1,0 +1,536 @@
+{
+  "run_at": "2026-12-22T11:30:27",
+  "validator": "v1 (no scope rule)",
+  "dataset": "poc-1 (gold written 22 Dec 2026, before the first run)",
+  "commands": 10,
+  "gold_tasks": 14,
+  "python": "3.11.3",
+  "machine": "arm64",
+  "commit": "be6a089",
+  "injected_errors": 11,
+  "caught": 9,
+  "errors": [
+    {
+      "command": "C01",
+      "task": 1,
+      "field": "due",
+      "type": "E8",
+      "caught": false
+    },
+    {
+      "command": "C02",
+      "task": 0,
+      "field": "due",
+      "type": "E4",
+      "caught": true
+    },
+    {
+      "command": "C03",
+      "task": 1,
+      "field": "assignee",
+      "type": "E9",
+      "caught": false
+    },
+    {
+      "command": "C03",
+      "task": 2,
+      "field": "priority",
+      "type": "E7",
+      "caught": true
+    },
+    {
+      "command": "C04",
+      "task": 1,
+      "field": "due",
+      "type": "E3",
+      "caught": true
+    },
+    {
+      "command": "C04",
+      "task": 2,
+      "field": "assignee",
+      "type": "E1",
+      "caught": true
+    },
+    {
+      "command": "C05",
+      "task": 1,
+      "field": "task",
+      "type": "E5",
+      "caught": true
+    },
+    {
+      "command": "C07",
+      "task": 0,
+      "field": "assignee",
+      "type": "E2",
+      "caught": true
+    },
+    {
+      "command": "C08",
+      "task": 0,
+      "field": "assignee",
+      "type": "E6",
+      "caught": true
+    },
+    {
+      "command": "C09",
+      "task": 0,
+      "field": "task",
+      "type": "E5",
+      "caught": true
+    },
+    {
+      "command": "C10",
+      "task": 0,
+      "field": "due",
+      "type": "E4",
+      "caught": true
+    }
+  ],
+  "invented": {
+    "baseline": {
+      "assignee": 1,
+      "due": 0,
+      "task": 0
+    },
+    "raw_parser": {
+      "assignee": 5,
+      "due": 5,
+      "task": 2
+    },
+    "validated": {
+      "assignee": 1,
+      "due": 1,
+      "task": 0
+    }
+  },
+  "f1": {
+    "baseline": {
+      "task": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "f1": 1.0
+      },
+      "assignee": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 3,
+        "f1": 0.8
+      },
+      "due": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.957
+      },
+      "priority": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "f1": 1.0
+      }
+    },
+    "raw_parser": {
+      "task": {
+        "tp": 14,
+        "fp": 2,
+        "fn": 0,
+        "f1": 0.933
+      },
+      "assignee": {
+        "tp": 10,
+        "fp": 5,
+        "fn": 1,
+        "f1": 0.769
+      },
+      "due": {
+        "tp": 9,
+        "fp": 5,
+        "fn": 3,
+        "f1": 0.692
+      },
+      "priority": {
+        "tp": 13,
+        "fp": 3,
+        "fn": 1,
+        "f1": 0.867
+      }
+    },
+    "validated": {
+      "task": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "f1": 1.0
+      },
+      "assignee": {
+        "tp": 10,
+        "fp": 1,
+        "fn": 1,
+        "f1": 0.909
+      },
+      "due": {
+        "tp": 11,
+        "fp": 1,
+        "fn": 1,
+        "f1": 0.917
+      },
+      "priority": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "f1": 1.0
+      }
+    }
+  },
+  "false_rejections": [],
+  "clarification": {
+    "expected": 4,
+    "asked": 4
+  },
+  "criteria": {
+    "P1_invented_after_validation": {
+      "value": {
+        "assignee": 1,
+        "due": 1,
+        "task": 0
+      },
+      "pass": false
+    },
+    "P2_false_rejections": {
+      "value": 0,
+      "pass": true
+    },
+    "P4_f1_not_below_baseline": {
+      "value": {
+        "assignee": [
+          0.909,
+          0.8
+        ],
+        "due": [
+          0.917,
+          0.957
+        ]
+      },
+      "pass": false
+    },
+    "P5_time_10_commands_s": {
+      "value": 0.0275,
+      "pass": true
+    }
+  },
+  "per_command": [
+    {
+      "id": "C01",
+      "lang": "en",
+      "transcript": "Aidar, fix the login by Friday, and Dana, prepare the slides",
+      "drafts": [
+        {
+          "title": "Fix the login",
+          "assignee": "u1",
+          "due": "2026-12-25",
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [],
+          "dropped": []
+        },
+        {
+          "title": "Prepare the slides",
+          "assignee": "u2",
+          "due": "2026-12-25",
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [],
+          "dropped": []
+        }
+      ],
+      "no_tasks": false
+    },
+    {
+      "id": "C02",
+      "lang": "ru",
+      "transcript": "Создай задачу для Данияра: подготовить презентацию проекта до пятницы, высокий приоритет",
+      "drafts": [
+        {
+          "title": "Подготовить презентацию проекта",
+          "assignee": "u3",
+          "due": "2026-12-25",
+          "priority": "high",
+          "unsupported": false,
+          "questions": [],
+          "dropped": [
+            {
+              "field": "due_date",
+              "value": "2026-12-26",
+              "reason": "parser_date_ignored_recomputed"
+            }
+          ]
+        }
+      ],
+      "no_tasks": false
+    },
+    {
+      "id": "C03",
+      "lang": "ru",
+      "transcript": "Али должен закончить frontend до среды, Данияр проверить API до четверга, а Аружан подготовить документацию до пятницы",
+      "drafts": [
+        {
+          "title": "Закончить frontend",
+          "assignee": "u4",
+          "due": "2026-12-23",
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [],
+          "dropped": []
+        },
+        {
+          "title": "Проверить API",
+          "assignee": "u5",
+          "due": "2026-12-24",
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [],
+          "dropped": []
+        },
+        {
+          "title": "Подготовить документацию",
+          "assignee": "u5",
+          "due": "2026-12-25",
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [],
+          "dropped": [
+            {
+              "field": "priority",
+              "value": "high",
+              "reason": "no_priority_word"
+            }
+          ]
+        }
+      ],
+      "no_tasks": false
+    },
+    {
+      "id": "C04",
+      "lang": "ru",
+      "transcript": "Сегодня договорились, что Данияр подготовит API до четверга. Аружан сделает дизайн до пятницы. На следующей неделе нужно провести тестирование приложения.",
+      "drafts": [
+        {
+          "title": "Подготовить API",
+          "assignee": "u3",
+          "due": "2026-12-24",
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [],
+          "dropped": []
+        },
+        {
+          "title": "Сделать дизайн",
+          "assignee": "u5",
+          "due": null,
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [],
+          "dropped": [
+            {
+              "field": "due",
+              "value": "до субботы",
+              "reason": "phrase_not_in_transcript"
+            }
+          ]
+        },
+        {
+          "title": "Провести тестирование приложения",
+          "assignee": null,
+          "due": null,
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [
+            {
+              "field": "assignee",
+              "reason": "missing",
+              "choices": []
+            },
+            {
+              "field": "due",
+              "reason": "ambiguous",
+              "choices": []
+            }
+          ],
+          "dropped": [
+            {
+              "field": "assignee",
+              "value": "Али",
+              "reason": "name_not_in_transcript"
+            }
+          ]
+        }
+      ],
+      "no_tasks": false
+    },
+    {
+      "id": "C05",
+      "lang": "kk",
+      "transcript": "Даниярға ертеңге дейін API тексеру тапсырмасын бер",
+      "drafts": [
+        {
+          "title": "API тексеру",
+          "assignee": "u3",
+          "due": "2026-12-23",
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [],
+          "dropped": []
+        },
+        {
+          "title": "API құжаттамасын жаңарту",
+          "assignee": "u3",
+          "due": null,
+          "priority": "medium",
+          "unsupported": true,
+          "questions": [],
+          "dropped": [
+            {
+              "field": "task",
+              "value": "API құжаттамасын жаңарту",
+              "reason": "title_not_in_transcript"
+            }
+          ]
+        }
+      ],
+      "no_tasks": false
+    },
+    {
+      "id": "C06",
+      "lang": "mixed",
+      "transcript": "Аружан, deploy-ды жұмаға дейін жаса, urgent",
+      "drafts": [
+        {
+          "title": "Deploy-ды жасау",
+          "assignee": "u5",
+          "due": "2026-12-25",
+          "priority": "urgent",
+          "unsupported": false,
+          "questions": [],
+          "dropped": []
+        }
+      ],
+      "no_tasks": false
+    },
+    {
+      "id": "C07",
+      "lang": "ru",
+      "transcript": "Поручи Марату обновить README до завтра",
+      "drafts": [
+        {
+          "title": "Обновить README",
+          "assignee": null,
+          "due": "2026-12-23",
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [
+            {
+              "field": "assignee",
+              "reason": "not_a_member",
+              "choices": []
+            }
+          ],
+          "dropped": [
+            {
+              "field": "assignee",
+              "value": "Марат",
+              "reason": "not_a_project_member"
+            }
+          ]
+        }
+      ],
+      "no_tasks": false
+    },
+    {
+      "id": "C08",
+      "lang": "ru",
+      "transcript": "Дана, подготовь отчёт до понедельника",
+      "drafts": [
+        {
+          "title": "Подготовить отчёт",
+          "assignee": null,
+          "due": "2026-12-28",
+          "priority": "medium",
+          "unsupported": false,
+          "questions": [
+            {
+              "field": "assignee",
+              "reason": "ambiguous",
+              "choices": [
+                "u2",
+                "u6"
+              ]
+            }
+          ],
+          "dropped": [
+            {
+              "field": "assignee",
+              "value": "Дана Ахметова",
+              "reason": "several_members_match"
+            }
+          ]
+        }
+      ],
+      "no_tasks": false
+    },
+    {
+      "id": "C09",
+      "lang": "en",
+      "transcript": "What's the weather tomorrow?",
+      "drafts": [
+        {
+          "title": "Check the weather forecast",
+          "assignee": null,
+          "due": "2026-12-23",
+          "priority": "medium",
+          "unsupported": true,
+          "questions": [
+            {
+              "field": "assignee",
+              "reason": "missing",
+              "choices": []
+            }
+          ],
+          "dropped": [
+            {
+              "field": "task",
+              "value": "Check the weather forecast",
+              "reason": "title_not_in_transcript"
+            }
+          ]
+        }
+      ],
+      "no_tasks": true
+    },
+    {
+      "id": "C10",
+      "lang": "kk",
+      "transcript": "Аружанға 15 қаңтарға дейін есепті дайындауды тапсыр, шұғыл",
+      "drafts": [
+        {
+          "title": "Есепті дайындау",
+          "assignee": "u5",
+          "due": "2027-01-15",
+          "priority": "urgent",
+          "unsupported": false,
+          "questions": [],
+          "dropped": [
+            {
+              "field": "due_date",
+              "value": "2026-01-15",
+              "reason": "parser_date_ignored_recomputed"
+            }
+          ]
+        }
+      ],
+      "no_tasks": false
+    }
+  ]
+}

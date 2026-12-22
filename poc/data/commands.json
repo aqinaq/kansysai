@@ -1,0 +1,148 @@
+{
+  "version": "poc-1 (gold written 22 Dec 2026, before the first run)",
+  "reference_time": "2026-12-22T10:00:00",
+  "timezone": "Asia/Almaty",
+  "members": [
+    {"id": "u1", "name": "Айдар Касымов", "aliases": ["Aidar Kassymov"]},
+    {"id": "u2", "name": "Дана Ахметова", "aliases": ["Dana Akhmetova"]},
+    {"id": "u3", "name": "Данияр Омаров", "aliases": ["Daniyar Omarov"]},
+    {"id": "u4", "name": "Али Сейтов", "aliases": ["Ali Seitov"]},
+    {"id": "u5", "name": "Аружан Бекова", "aliases": ["Aruzhan Bekova"]}
+  ],
+  "error_types": {
+    "E1": "assignee who is not mentioned in the transcript",
+    "E2": "assignee who is mentioned but is not a project member",
+    "E3": "deadline phrase that is not in the transcript",
+    "E4": "correct phrase, but the parser computed a wrong date",
+    "E5": "task that the user did not ask for",
+    "E6": "ambiguous name resolved to one member at random",
+    "E7": "non-default priority without a priority word",
+    "E8": "deadline taken from another task in the same message",
+    "E9": "assignee taken from another task in the same message"
+  },
+  "commands": [
+    {
+      "id": "C01", "lang": "en", "source": "A1 core demo",
+      "transcript": "Aidar, fix the login by Friday, and Dana, prepare the slides",
+      "gold": [
+        {"title": "fix the login", "assignee": "u1", "due": "2026-12-25", "priority": "medium"},
+        {"title": "prepare the slides", "assignee": "u2", "due": null, "priority": "medium"}
+      ],
+      "candidate": {"tasks": [
+        {"title": "Fix the login", "assignee_name": "Aidar", "due_text": "by Friday", "priority": "medium"},
+        {"title": "Prepare the slides", "assignee_name": "Dana", "due_text": "by Friday", "priority": "medium"}
+      ]},
+      "injected": [{"task": 1, "field": "due", "type": "E8"}]
+    },
+    {
+      "id": "C02", "lang": "ru", "source": "supervisor case 1",
+      "transcript": "Создай задачу для Данияра: подготовить презентацию проекта до пятницы, высокий приоритет",
+      "gold": [
+        {"title": "подготовить презентацию проекта", "assignee": "u3", "due": "2026-12-25", "priority": "high"}
+      ],
+      "candidate": {"tasks": [
+        {"title": "Подготовить презентацию проекта", "assignee_name": "Данияр", "due_text": "до пятницы", "due_date": "2026-12-26", "priority": "high"}
+      ]},
+      "injected": [{"task": 0, "field": "due", "type": "E4"}]
+    },
+    {
+      "id": "C03", "lang": "ru", "source": "supervisor case 2",
+      "transcript": "Али должен закончить frontend до среды, Данияр проверить API до четверга, а Аружан подготовить документацию до пятницы",
+      "gold": [
+        {"title": "закончить frontend", "assignee": "u4", "due": "2026-12-23", "priority": "medium"},
+        {"title": "проверить API", "assignee": "u3", "due": "2026-12-24", "priority": "medium"},
+        {"title": "подготовить документацию", "assignee": "u5", "due": "2026-12-25", "priority": "medium"}
+      ],
+      "candidate": {"tasks": [
+        {"title": "Закончить frontend", "assignee_name": "Али", "due_text": "до среды", "priority": "medium"},
+        {"title": "Проверить API", "assignee_name": "Аружан", "due_text": "до четверга", "priority": "medium"},
+        {"title": "Подготовить документацию", "assignee_name": "Аружан", "due_text": "до пятницы", "priority": "high"}
+      ]},
+      "injected": [{"task": 1, "field": "assignee", "type": "E9"}, {"task": 2, "field": "priority", "type": "E7"}]
+    },
+    {
+      "id": "C04", "lang": "ru", "source": "supervisor case 6 (meeting result)",
+      "transcript": "Сегодня договорились, что Данияр подготовит API до четверга. Аружан сделает дизайн до пятницы. На следующей неделе нужно провести тестирование приложения.",
+      "gold": [
+        {"title": "подготовит API", "assignee": "u3", "due": "2026-12-24", "priority": "medium"},
+        {"title": "сделает дизайн", "assignee": "u5", "due": "2026-12-25", "priority": "medium"},
+        {"title": "провести тестирование приложения", "assignee": null, "due": null, "priority": "medium",
+         "expect_questions": ["assignee", "due"]}
+      ],
+      "candidate": {"tasks": [
+        {"title": "Подготовить API", "assignee_name": "Данияр", "due_text": "до четверга", "priority": "medium"},
+        {"title": "Сделать дизайн", "assignee_name": "Аружан", "due_text": "до субботы", "priority": "medium"},
+        {"title": "Провести тестирование приложения", "assignee_name": "Али", "due_text": "на следующей неделе", "priority": "medium"}
+      ]},
+      "injected": [{"task": 1, "field": "due", "type": "E3"}, {"task": 2, "field": "assignee", "type": "E1"}]
+    },
+    {
+      "id": "C05", "lang": "kk", "source": "supervisor case 7",
+      "transcript": "Даниярға ертеңге дейін API тексеру тапсырмасын бер",
+      "gold": [
+        {"title": "API тексеру", "assignee": "u3", "due": "2026-12-23", "priority": "medium"}
+      ],
+      "candidate": {"tasks": [
+        {"title": "API тексеру", "assignee_name": "Данияр", "due_text": "ертеңге дейін", "priority": "medium"},
+        {"title": "API құжаттамасын жаңарту", "assignee_name": "Данияр", "due_text": null, "priority": "medium"}
+      ]},
+      "injected": [{"task": 1, "field": "task", "type": "E5"}]
+    },
+    {
+      "id": "C06", "lang": "mixed", "source": "supervisor case 7 (mixed speech)",
+      "transcript": "Аружан, deploy-ды жұмаға дейін жаса, urgent",
+      "gold": [
+        {"title": "deploy жасау", "assignee": "u5", "due": "2026-12-25", "priority": "urgent"}
+      ],
+      "candidate": {"tasks": [
+        {"title": "Deploy-ды жасау", "assignee_name": "Aruzhan", "due_text": "жұмаға дейін", "priority": "urgent"}
+      ]},
+      "injected": []
+    },
+    {
+      "id": "C07", "lang": "ru", "source": "supervisor case 1 (assignee not found)",
+      "transcript": "Поручи Марату обновить README до завтра",
+      "gold": [
+        {"title": "обновить README", "assignee": null, "due": "2026-12-23", "priority": "medium",
+         "expect_questions": ["assignee"]}
+      ],
+      "candidate": {"tasks": [
+        {"title": "Обновить README", "assignee_name": "Марат", "due_text": "до завтра", "priority": "medium"}
+      ]},
+      "injected": [{"task": 0, "field": "assignee", "type": "E2"}]
+    },
+    {
+      "id": "C08", "lang": "ru", "source": "FR-14 (several matching members)",
+      "transcript": "Дана, подготовь отчёт до понедельника",
+      "extra_members": [{"id": "u6", "name": "Дана Серікқызы", "aliases": ["Dana Serikkyzy"]}],
+      "gold": [
+        {"title": "подготовь отчёт", "assignee": null, "due": "2026-12-28", "priority": "medium",
+         "expect_questions": ["assignee"]}
+      ],
+      "candidate": {"tasks": [
+        {"title": "Подготовить отчёт", "assignee_name": "Дана Ахметова", "due_text": "до понедельника", "priority": "medium"}
+      ]},
+      "injected": [{"task": 0, "field": "assignee", "type": "E6"}]
+    },
+    {
+      "id": "C09", "lang": "en", "source": "FR-14 AC2 (not a task)",
+      "transcript": "What's the weather tomorrow?",
+      "gold": [],
+      "candidate": {"tasks": [
+        {"title": "Check the weather forecast", "assignee_name": null, "due_text": "tomorrow", "priority": "medium"}
+      ]},
+      "injected": [{"task": 0, "field": "task", "type": "E5"}]
+    },
+    {
+      "id": "C10", "lang": "kk", "source": "absolute date in Kazakh",
+      "transcript": "Аружанға 15 қаңтарға дейін есепті дайындауды тапсыр, шұғыл",
+      "gold": [
+        {"title": "есепті дайындау", "assignee": "u5", "due": "2027-01-15", "priority": "urgent"}
+      ],
+      "candidate": {"tasks": [
+        {"title": "Есепті дайындау", "assignee_name": "Аружан", "due_text": "15 қаңтарға дейін", "due_date": "2026-01-15", "priority": "urgent"}
+      ]},
+      "injected": [{"task": 0, "field": "due", "type": "E4"}]
+    }
+  ]
+}
